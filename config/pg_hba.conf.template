@@ -1,0 +1,59 @@
+# PostgreSQL 客戶端認證設定檔
+# 本地端: /var/lib/pgsql/data/pg_hba.conf
+
+# 型別  資料庫    使用者        位址                認證方法
+# ------------------------------------------------------------
+
+# 本地 Unix socket 連線 - 使用 trust（便於管理）
+local   all         all                             trust
+
+
+# ------------------------------------------------------------
+# 管理員帳號 postgres 和 ${SUPER_USER} 的設定
+# 原則上 postgres 得部分只允許用 locahost 做連線
+# ${SUPER_USER} 可以從外部連線，但要透過 SSL
+# ------------------------------------------------------------
+# 管理員帳號 - 只能從 localhost TCP 連線（使用密碼認證）
+host    all         postgres         127.0.0.1/32   scram-sha-256
+host    all         postgres         ::1/128        scram-sha-256
+host    all         ${SUPER_USER}    127.0.0.1/32   scram-sha-256
+host    all         ${SUPER_USER}    ::1/128        scram-sha-256
+
+# 拒絕管理員從其他地方連線
+host    all         postgres          0.0.0.0/0     reject
+host    all         postgres          ::/0          reject
+
+# SSL 連線（當 SSL 啟用時）
+# hostssl 強制使用 SSL 連線，提供加密保護
+# 對於外部連線，強制使用 SSL 以確保資料傳輸安全
+hostssl all         ${SUPER_USER}    0.0.0.0/0      scram-sha-256
+hostssl all         ${SUPER_USER}    ::/0           scram-sha-256
+
+# ------------------------------------------------------------
+# 其他使用者
+# locahost 時，必須附上密碼，但不需要 SSL
+# 其他 IP 時，必須使用 SSL
+# ------------------------------------------------------------
+# 允許所有使用者從本機 (127.0.0.1) 透過 TCP 連線，使用 SCRAM-SHA-256 密碼認證
+# 這讓 pgBouncer 可以從 localhost 連線到 PostgreSQL 驗證使用者憑證
+host    all         all             127.0.0.1/32   scram-sha-256
+host    all         all             ::1/128        scram-sha-256
+
+# 應用程式使用者 - 允許從內部網路連線（如果需要可以取消註解）
+# host    all         app_user         10.0.0.0/8     scram-sha-256
+# host    all         app_user         172.16.0.0/12  scram-sha-256
+# host    all         app_user         192.168.0.0/16 scram-sha-256
+
+# 本地 TCP 連線可以使用 SSL（可選，但建議啟用）
+hostssl all         all             127.0.0.1/32   scram-sha-256
+hostssl all         all             ::1/128        scram-sha-256
+
+# 拒絕非 SSL 的外部連線
+hostnossl all       all             0.0.0.0/0      reject
+hostnossl all       all             ::/0           reject
+
+# 拒絕其他所有未定義的連線
+host    all         all             0.0.0.0/0       reject
+host    all         all             ::/0            reject
+
+# 注意：執行完畢後建議將 local 改為 scram-sha-256 以增加安全性

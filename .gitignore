@@ -1,0 +1,102 @@
+# ======================================================
+# PostgreSQL 安裝腳本專案 .gitignore
+# ======================================================
+
+# 環境變數檔案（包含敏感資訊）
+.env
+.env.local
+.env.*.local
+
+# 編譯和安裝產生的檔案
+*.tar.gz
+*.tar.bz2
+*.zip
+
+# PostgreSQL 原始碼目錄
+postgresql*/
+src/
+
+# 臨時檔案和日誌
+*.log
+*.tmp
+*.temp
+*.pid
+*.lock
+
+# 備份檔案
+postgres-backup-*/
+*.backup
+*.bak
+
+# SSL 憑證檔案（不應提交到版本控制）
+*.crt
+*.key
+*.pem
+server.crt
+server.key
+
+# Let's Encrypt 相關檔案
+letsencrypt/
+certbot/
+
+# 系統產生的檔案
+s.PGSQL.*
+.s.PGSQL.*
+postgresql.conf
+pg_hba.conf
+pg_ident.conf
+
+# 數據目錄（絕對不要提交）
+data/
+var/
+usr/local/pgsql/
+
+# 日誌目錄
+logs/
+log/
+
+# 編輯器暫存檔案
+*~
+*.swp
+*.swo
+.#*
+\#*#
+
+# 作業系統檔案
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE 檔案
+.vscode/
+.idea/
+*.sublime-*
+
+# 執行檔案
+install.sh
+uninstall.sh
+
+# 權限腳本（可能包含本地修改）
+scripts/install/*.sh
+scripts/uninstall/*.sh
+scripts/manage/*.sh
+scripts/utils/*.sh
+
+# 測試檔案
+test/
+tests/
+*.test
+
+# 文檔產生檔案
+docs/_build/
+site/
+
+# 套件管理器檔案
+node_modules/
+vendor/
+composer.lock
+package-lock.json
+
+# 建置工具檔案
+Makefile.local
+Makefile.backup
