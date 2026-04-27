@@ -1,7 +1,7 @@
 # Makefile for PostgreSQL Installation and Management
 # 使用方法: make [command]
 
-.PHONY: help install uninstall check-status manage-dirs backup-config setup-permissions edit-pg-hba
+.PHONY: help install uninstall check-status manage-dirs backup-config setup-permissions edit-pg-hba deploy
 
 # 顏色定義
 RED = \033[0;31m
@@ -27,6 +27,9 @@ help:
 	@echo -e "  $(GREEN)make backup-config$(NC)        - 備份配置檔案"
 	@echo -e "  $(GREEN)make setup-permissions$(NC)    - 設定所有腳本執行權限"
 	@echo -e "  $(GREEN)make edit-pg-hba$(NC)          - 編輯 pg_hba.conf"
+	@echo -e ""
+	@echo -e "$(YELLOW)⚠️  重要提醒:$(NC)"
+	@echo -e "  $(GREEN)make deploy$(NC)               - 部署專案到遠端伺服器 (在工作電腦上執行)"
 	@echo -e ""
 	@echo -e "$(YELLOW)使用前準備:$(NC)"
 	@echo -e "  1. $(CYAN)cp .env.example .env$(NC)           - 複製環境變數範例"
@@ -162,6 +165,10 @@ ssl-test:
 	else \
 		echo -e "$(RED)❌ SSL 未啟用$(NC)"; \
 	fi
+
+## 部署專案到遠端伺服器 (⚠️ 在工作電腦上執行，不是在伺服器上)
+deploy:
+	@./deploy.sh
 
 ## 編輯 pg_hba.conf
 edit-pg-hba:
